@@ -1,77 +1,59 @@
 # 🏢 Smart IT Park Maintenance System
 
-### AI-Powered Intelligent Maintenance Management Platform
+An AI-powered maintenance management system designed to simplify and automate maintenance operations in IT parks. The system enables employees to report maintenance complaints, administrators to manage and assign complaints, and technicians to update maintenance progress.
 
-The **Smart IT Park Maintenance System** is an intelligent web-based application designed to simplify and automate maintenance operations in IT parks. It enables employees to report maintenance issues, administrators to manage complaints and assign technicians, and technicians to update repair progress.
+## 🚀 Project Overview
 
-The system integrates Machine Learning to automatically detect complaint priority, helping administrators identify and address critical issues efficiently.
+The Smart IT Park Maintenance System uses Machine Learning to detect complaint priority and helps administrators manage maintenance requests efficiently.
 
-## 🚀 Key Features
+It provides role-based dashboards for Employees, Administrators, and Technicians.
 
-- **Role-Based Login:** Separate dashboards for Employees, Admins, and Technicians.
-- **Complaint Management:** Employees can submit maintenance complaints with block, floor, room, category, and description details.
-- **AI-Based Priority Detection:** Machine Learning automatically classifies complaints into High, Medium, and Low priorities.
-- **Admin Dashboard:** Administrators can view, filter, and manage maintenance complaints.
-- **Technician Assignment:** Admins can assign complaints to available technicians.
-- **Status Tracking:** Technicians can update complaint status as Assigned, In Progress, or Resolved.
-- **Analytics Dashboard:** Interactive charts display priority distribution, complaint status, and monthly complaint trends.
-- **Unique Complaint Identification:** Each complaint receives an individual ID for easier tracking.
+## ✨ Key Features
+
+- **Employee Dashboard** – Submit and track maintenance complaints.
+- **Admin Dashboard** – View, filter, and manage all complaints.
+- **Technician Dashboard** – View assigned complaints and update their status.
+- **AI-Based Priority Detection** – Automatically predicts complaint priority using Machine Learning.
+- **Technician Assignment** – Administrators can assign complaints to technicians.
+- **Analytics Dashboard** – Visualizes priority distribution, complaint status, and monthly complaint trends.
+- **Unique Complaint Tracking** – Each complaint has a unique ID for easy identification.
+- **Role-Based Login** – Separate access for Employees, Administrators, and Technicians.
 
 ## 🛠️ Technologies Used
 
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Frontend | React.js |
-| Styling | Tailwind CSS |
-| Backend | Python Flask |
-| Database | MySQL |
-| Machine Learning | Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Charts | Recharts |
-| Development Tools | VS Code, Git, GitHub |
+| React.js | Frontend development |
+| Tailwind CSS | UI styling |
+| Python | Backend and ML development |
+| Flask | Backend API |
+| MySQL | Database management |
+| Scikit-learn | Machine Learning |
+| Pandas | Data processing |
+| Recharts | Dashboard analytics |
+| Vite | Frontend development server |
 
-## 🧠 Machine Learning Implementation
+## 🧠 Machine Learning
 
-The system uses Machine Learning to predict the priority of maintenance complaints based on their descriptions.
+The project uses a Machine Learning model with TF-IDF text vectorization to analyze maintenance complaint descriptions and predict their priority.
 
-**Workflow:**
-1. Collect complaint descriptions.
-2. Convert text into numerical features using TF-IDF Vectorization.
-3. Process the features using a trained Machine Learning classification model.
-4. Predict the complaint priority.
-5. Display the predicted priority in the Admin Dashboard.
-
-**Priority Categories:**
-- 🔴 High
-- 🟡 Medium
-- 🟢 Low
-- ⚪ Needs Review
-
-## 👥 User Roles
-
-### 1. Employee
-- Login to the system.
-- Submit maintenance complaints.
-- Provide building and location details.
-- Track complaint status.
-
-### 2. Administrator
-- View all complaints.
-- Monitor AI-predicted priorities.
-- Filter complaints by priority.
-- Assign technicians.
-- Monitor maintenance analytics.
-
-### 3. Technician
-- View assigned complaints.
-- Check complaint details.
-- Update maintenance progress.
-- Mark completed complaints as Resolved.
+Priority levels:
+- High
+- Medium
+- Low
+- Needs Review
 
 ## 📂 Project Structure
 
 ```text
-Smart-IT-Park-Maintenance-System/
+smart-it-park-maintenance-system/
+│
+├── app.py
+├── priority_detector.py
+├── priority_model.pkl
+├── tfidf_vectorizer.pkl
+├── train_model.py
+├── test_saved_model.py
 │
 ├── frontend/
 │   ├── src/
@@ -83,42 +65,28 @@ Smart-IT-Park-Maintenance-System/
 │   ├── package.json
 │   └── index.html
 │
-├── static/
 ├── templates/
-├── app.py
-├── priority_detector.py
-├── priority_model.pkl
-├── tfidf_vectorizer.pkl
-├── train_model.py
-├── test_saved_model.py
+├── static/
 ├── .gitignore
 └── README.md
 ```
 
 ## ⚙️ Installation and Setup
 
-### Prerequisites
-- Python
-- Node.js and npm
-- MySQL Server
-- Git
-
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/smart-it-park-maintenance-system.git
+git clone https://github.com/YOUR-USERNAME/smart-it-park-maintenance-system.git
 cd smart-it-park-maintenance-system
 ```
 
-### 2. Backend Setup
-
-Create and activate a virtual environment:
+### 2. Set Up Python Backend
 
 ```bash
 python -m venv venv
 ```
 
-Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 venv\Scripts\activate
@@ -127,21 +95,24 @@ venv\Scripts\activate
 Install the required Python packages:
 
 ```bash
-pip install -r requirements.txt
+pip install flask mysql-connector-python python-dotenv scikit-learn pandas
 ```
 
-Configure your database credentials using environment variables. Never upload your actual `.env` file.
+Configure your MySQL database and credentials before running the backend. Store your database password in a local `.env` file.
 
-### 3. Database Setup
+### 3. Start Flask Backend
 
-1. Start MySQL Server.
-2. Create the database named `maintenance_training`.
-3. Configure the database connection in the Flask application.
-4. Ensure the required tables are created.
+```bash
+py app.py
+```
 
-### 4. Frontend Setup
+Backend URL:
 
-Open a terminal inside the frontend directory:
+`http://localhost:5000/`
+
+### 4. Set Up React Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
@@ -149,52 +120,26 @@ npm install
 npm run dev
 ```
 
-The React application will run at:
+Frontend URL:
 
-`http://localhost:5173/`
+**http://localhost:5173/**
 
-### 5. Run the Backend
+## 🌐 Application Access
 
-Open another terminal in the project root:
+[Open React Frontend – Local Development](http://localhost:5173/)
 
-```bash
-python app.py
-```
-
-The Flask backend will run at:
-
-`http://localhost:5000/`
-
-## 📊 Dashboard Analytics
-
-The Admin Dashboard provides visual insights through:
-
-- Priority Distribution Pie Chart
-- Complaints by Status Bar Chart
-- Monthly Complaint Trends Bar Chart
+*Note: This link is accessible only when the application is running on your local computer.*
 
 ## 🎯 Project Objective
 
-The main objective of this project is to improve maintenance management in IT parks through automation, centralized complaint tracking, intelligent priority prediction, and efficient technician coordination.
+The main objective is to develop an intelligent maintenance management platform that reduces manual effort, improves complaint handling, supports faster technician assignment, and provides useful maintenance analytics.
 
-## 🔮 Future Enhancements
+## 👩‍💻 Developed By
 
-- Interactive building and floor maps.
-- Real-time maintenance notifications.
-- Maintenance cost tracking.
-- Advanced analytics and reporting.
-- Improved dashboard responsiveness.
-Frontend URL:
-
-http://localhost:5173/
-## 👩‍💻 Developer
-
-**Developed as an academic project**
-
-**Project:** Smart IT Park Maintenance System
-
-**Domain:** Artificial Intelligence and Machine Learning | Web Development
+**J. Jenilin**  
+B.E. Computer Science and Engineering  
+AI & Machine Learning Enthusiast
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository and its features.
+⭐ If you find this project interesting, feel free to explore the repository!
