@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Technician Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Smart IT Park Maintenance System</h1>
+    <h2>Technician Dashboard</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+
+    <h3>Welcome, {{ technician_name }}</h3>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Complaint ID</th>
+            <th>Block</th>
+            <th>Floor</th>
+            <th>Room</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Update Status</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.complaint_id }}</td>
+            <td>{{ complaint.block_name }}</td>
+            <td>{{ complaint.floor_number }}</td>
+            <td>{{ complaint.room_number }}</td>
+            <td>{{ complaint.category }}</td>
+            <td>{{ complaint.description }}</td>
+
+            <td>
+                <strong>{{ complaint.priority or "Needs Review" }}</strong>
+            </td>
+
+            <td>{{ complaint.status }}</td>
+
+            <td>
+                <form method="POST" action="/update_status">
+
+                    <input type="hidden"
+                           name="complaint_id"
+                           value="{{ complaint.complaint_id }}">
+
+                    <select name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

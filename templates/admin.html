@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Smart IT Park Maintenance System</h1>
+    <h2>Admin Complaint Dashboard</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+    <div class="filter-container">
+    <label for="priorityFilter">Filter by Priority:</label>
+
+    <select id="priorityFilter">
+        <option value="All">All Priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+        <option value="Needs Review">Needs Review</option>
+    </select>
+</div>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Complaint ID</th>
+            <th>Employee ID</th>
+            <th>Block</th>
+            <th>Floor</th>
+            <th>Room</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>AI Priority</th>
+            <th>Status</th>
+            <th>Assign Technician</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.complaint_id }}</td>
+            <td>{{ complaint.employee_id }}</td>
+            <td>{{ complaint.block_name }}</td>
+            <td>{{ complaint.floor_number }}</td>
+            <td>{{ complaint.room_number }}</td>
+            <td>{{ complaint.category }}</td>
+<td>{{ complaint.description }}</td>
+
+<td>
+    {% if complaint.priority == "High" %}
+        <span class="priority-high">HIGH</span>
+
+    {% elif complaint.priority == "Medium" %}
+        <span class="priority-medium">MEDIUM</span>
+
+    {% elif complaint.priority == "Low" %}
+        <span class="priority-low">LOW</span>
+
+    {% else %}
+        <span class="priority-review">NEEDS REVIEW</span>
+    {% endif %}
+</td>
+
+<td>{{ complaint.status }}</td>
+
+            <td>
+                <form method="POST" action="/assign_technician">
+                    <input type="hidden"
+                           name="complaint_id"
+                           value="{{ complaint.complaint_id }}">
+
+                    <select name="technician_id" required>
+                        <option value="">Select Technician</option>
+
+                        {% for technician in technicians %}
+                        <option value="{{ technician.user_id }}">
+                            {{ technician.name }} ({{ technician.user_id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Assign</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+<script>
+document.getElementById("priorityFilter").addEventListener("change", function() {
+
+    const selectedPriority = this.value;
+
+    const rows = document.querySelectorAll("table tr");
+
+    rows.forEach((row, index) => {
+
+        if (index === 0) return;
+
+        const priorityCell = row.cells[7];
+
+        const priorityText = priorityCell.innerText.trim();
+
+        if (selectedPriority === "All" ||
+            priorityText.toLowerCase() === selectedPriority.toLowerCase() ||
+            (selectedPriority === "Needs Review" && priorityText === "NEEDS REVIEW")) {
+
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

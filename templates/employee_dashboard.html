@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Smart IT Park Maintenance System</h1>
+    <h2>Employee Dashboard</h2>
+
+    <h3>Welcome, {{ employee_name }}</h3>
+    <br>
+
+<a href="/">
+    <button type="button">Submit New Complaint</button>
+</a>
+
+<a href="/logout" class="logout-btn">Logout</a>
+
+<br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Complaint ID</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Technician ID</th>
+            <th>Status</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.complaint_id }}</td>
+            <td>{{ complaint.category }}</td>
+            <td>{{ complaint.description }}</td>
+            <td>{{ complaint.technician_id or "Not Assigned" }}</td>
+            <td>{{ complaint.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

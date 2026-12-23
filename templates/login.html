@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart IT Park - Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="container">
+        <h1>Smart IT Park</h1>
+        <h2>Welcome Back!</h2>
+<p class="subtitle">Login to access your IT Park dashboard</p>
+
+        <form method="POST" action="/login">
+
+            <label>User ID:</label>
+            <input type="text"
+                   name="user_id"
+                   placeholder="Enter your User ID"
+                   required>
+
+            <label>Password:</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your Password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

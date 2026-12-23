@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Park Maintenance</title>
+</head>
+<body>
+
+    <h1>Smart IT Park Maintenance System</h1>
+    <h2>Employee Complaint Form</h2>
+
+    <form method="POST" action="/submit_complaint"
+      onsubmit="disableSubmitButton()">
+      <input type="hidden" name="submission_token" value="{{ token }}">
+        <label>Employee ID:</label>
+        <input type="text" name="employee_id" required>
+        <br><br>
+
+        <label>Block Name:</label>
+        <select name="block_name">
+            <option>Block A</option>
+            <option>Block B</option>
+            <option>Block C</option>
+        </select>
+        <br><br>
+
+        <label>Floor Number:</label>
+        <input type="number" name="floor_number" required>
+        <br><br>
+
+        <label>Room Number:</label>
+        <input type="text" name="room_number" required>
+        <br><br>
+
+        <label>Category:</label>
+        <select name="category">
+            <option>Electrical</option>
+            <option>Plumbing</option>
+            <option>Cleaning</option>
+            <option>Internet</option>
+        </select>
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description" required></textarea>
+        <br><br>
+
+        <button type="submit" id="submitBtn">
+    Submit Complaint
+</button>
+
+    </form>
+<script>
+function disableSubmitButton() {
+    const button = document.getElementById("submitBtn");
+
+    button.disabled = true;
+    button.innerText = "Submitting...";
+}
+</script>
+</body>
+</html>
