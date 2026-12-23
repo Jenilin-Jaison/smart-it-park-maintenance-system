@@ -184,7 +184,9 @@ The main objective of this project is to improve maintenance management in IT pa
 - Maintenance cost tracking.
 - Advanced analytics and reporting.
 - Improved dashboard responsiveness.
+Frontend URL:
 
+http://localhost:5173/
 ## 👩‍💻 Developer
 
 **Developed as an academic project**
